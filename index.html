@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portuguese Activity: Ser vs. Estar</title>
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    h2 {
+      margin-top: 0;
+      font-size: 1.35rem;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    .instructions {
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+    }
+
+    /* Part 1: Drag and Drop */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      min-height: 54px;
+    }
+
+    .draggable-word {
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: grab;
+      font-weight: 600;
+      user-select: none;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .draggable-word:active {
+      cursor: grabbing;
+    }
+
+    .draggable-word.selected {
+      outline: 3px solid #f59e0b;
+    }
+
+    .draggable-word.used {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .story-text {
+      font-size: 1.08rem;
+      line-height: 2;
+    }
+
+    .drop-zone {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 80px;
+      height: 32px;
+      border: 2px dashed #94a3b8;
+      border-radius: 6px;
+      margin: 0 4px;
+      padding: 0 10px;
+      vertical-align: middle;
+      background: #f8fafc;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .drop-zone.drag-over {
+      background: #dbeafe;
+      border-color: var(--primary);
+    }
+
+    .drop-zone.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    .drop-zone.correct {
+      background: var(--success-bg);
+      border-color: #22c55e;
+      color: var(--success-text);
+    }
+
+    .drop-zone.incorrect {
+      background: var(--error-bg);
+      border-color: #ef4444;
+      color: var(--error-text);
+    }
+
+    /* Part 2: Error Correction */
+    .error-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .error-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .error-sentence {
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+
+    .wrong-word {
+      text-decoration: underline wavy #ef4444;
+      font-weight: 600;
+      color: #b91c1c;
+    }
+
+    .input-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .input-row input[type="text"] {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      width: 180px;
+    }
+
+    .input-row input[type="text"].correct {
+      border-color: #22c55e;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .input-row input[type="text"].incorrect {
+      border-color: #ef4444;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .feedback {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .feedback.correct {
+      color: var(--success-text);
+    }
+
+    .feedback.incorrect {
+      color: var(--error-text);
+    }
+
+    /* Part 3: Multiple Choice */
+    .quiz-item {
+      padding: 16px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .quiz-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .quiz-prompt {
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    .quiz-context {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 0 0 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .option-label:hover {
+      background: #f8fafc;
+    }
+
+    .option-label.correct {
+      background: var(--success-bg);
+      border-color: #22c55e;
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-label.incorrect {
+      background: var(--error-bg);
+      border-color: #ef4444;
+      color: var(--error-text);
+    }
+
+    /* Buttons & Results */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    button:hover {
+      background: var(--primary-hover);
+    }
+
+    button.secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    button.secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .score-banner {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      font-weight: 600;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Portuguese Activity: <em>Ser</em> vs. <em>Estar</em></h1>
+      <p>Practice traits vs. temporary states, meaning shifts, and everyday usage.</p>
+    </header>
+
+    <!-- PART 1 -->
+    <section class="section-card" id="part1">
+      <h2>Part 1: Drag-and-Drop Text Completion</h2>
+      <p class="instructions">
+        Drag the conjugated verbs from the word bank into the correct blanks (or click a verb, then click a blank). Click a filled blank to clear it.
+      </p>
+
+      <div class="word-bank" id="wordBank">
+        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-word="tão">tão</span>
+        <span class="draggable-word" draggable="true" data-word="tô">tô</span>
+        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-word="tão">tão</span>
+      </div>
+
+      <div class="story-text">
+        Hoje o dia começou corrido, mas agora eu
+        <span class="drop-zone" data-answer="tô"></span>
+        mais calmo. A gente
+        <span class="drop-zone" data-answer="tá"></span>
+        tomando um café na varanda e aproveitando a brisa. O café
+        <span class="drop-zone" data-answer="tá"></span>
+        ótimo hoje, bem diferente de ontem, quando parecia água suja. Vocês
+        <span class="drop-zone" data-answer="tão"></span>
+        prontos para a reunião da tarde? Ela
+        <span class="drop-zone" data-answer="tá"></span>
+        muito segura do projeto que preparou, e eles
+        <span class="drop-zone" data-answer="tão"></span>
+        confiantes de que tudo vai dar certo.
+      </div>
+
+      <div class="btn-group">
+        <button onclick="checkPart1()">Check Part 1</button>
+        <button class="secondary" onclick="resetPart1()">Reset Part 1</button>
+      </div>
+      <div class="score-banner" id="score1"></div>
+    </section>
+
+    <!-- PART 2 -->
+    <section class="section-card" id="part2">
+      <h2>Part 2: Spot and Fix the Error (<em>Ser</em> vs. <em>Estar</em>)</h2>
+      <p class="instructions">
+        Each sentence has an incorrect verb (underlined). Type the correct conjugated form of <em>ser</em> or <em>estar</em> in the box and click "Check Part 2" for instant feedback.
+      </p>
+
+      <div id="errorList"></div>
+
+      <div class="btn-group">
+        <button onclick="checkPart2()">Check Part 2</button>
+        <button class="secondary" onclick="resetPart2()">Reset Part 2</button>
+      </div>
+      <div class="score-banner" id="score2"></div>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="section-card" id="part3">
+      <h2>Part 3: English-to-Portuguese Quiz (20 Questions)</h2>
+      <p class="instructions">
+        Read each English sentence and its context, then select the best Portuguese option.
+      </p>
+
+      <div id="quizList"></div>
+
+      <div class="btn-group">
+        <button onclick="checkPart3()">Check Part 3</button>
+        <button class="secondary" onclick="resetPart3()">Reset Part 3</button>
+      </div>
+      <div class="score-banner" id="score3"></div>
+    </section>
+  </div>
+
+  <script>
+    // --- PART 1 LOGIC ---
+    let selectedWordEl = null;
+
+    document.querySelectorAll(".draggable-word").forEach((wordEl, idx) => {
+      wordEl.dataset.id = "w" + idx;
+
+      wordEl.addEventListener("dragstart", (e) => {
+        e.dataTransfer.setData("text/plain", wordEl.dataset.id);
+      });
+
+      wordEl.addEventListener("click", () => {
+        if (wordEl.classList.contains("used")) return;
+        document.querySelectorAll(".draggable-word").forEach(el => el.classList.remove("selected"));
+        if (selectedWordEl === wordEl) {
+          selectedWordEl = null;
+        } else {
+          selectedWordEl = wordEl;
+          wordEl.classList.add("selected");
+        }
+      });
+    });
+
+    document.querySelectorAll(".drop-zone").forEach((zone) => {
+      zone.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        zone.classList.add("drag-over");
+      });
+
+      zone.addEventListener("dragleave", () => {
+        zone.classList.remove("drag-over");
+      });
+
+      zone.addEventListener("drop", (e) => {
+        e.preventDefault();
+        zone.classList.remove("drag-over");
+        const id = e.dataTransfer.getData("text/plain");
+        const wordEl = document.querySelector(`.draggable-word[data-id="${id}"]`);
+        if (wordEl && !wordEl.classList.contains("used")) {
+          placeWordInZone(wordEl, zone);
+        }
+      });
+
+      zone.addEventListener("click", () => {
+        if (selectedWordEl) {
+          placeWordInZone(selectedWordEl, zone);
+          selectedWordEl.classList.remove("selected");
+          selectedWordEl = null;
+        } else if (zone.dataset.wordId) {
+          clearZone(zone);
+        }
+      });
+    });
+
+    function placeWordInZone(wordEl, zone) {
+      if (zone.dataset.wordId) {
+        clearZone(zone);
+      }
+      zone.textContent = wordEl.dataset.word;
+      zone.dataset.wordId = wordEl.dataset.id;
+      zone.classList.add("filled");
+      zone.classList.remove("correct", "incorrect");
+      wordEl.classList.add("used");
+    }
+
+    function clearZone(zone) {
+      const oldId = zone.dataset.wordId;
+      if (oldId) {
+        const oldWord = document.querySelector(`.draggable-word[data-id="${oldId}"]`);
+        if (oldWord) oldWord.classList.remove("used");
+      }
+      zone.textContent = "";
+      delete zone.dataset.wordId;
+      zone.classList.remove("filled", "correct", "incorrect");
+    }
+
+    function checkPart1() {
+      const zones = document.querySelectorAll(".drop-zone");
+      let correctCount = 0;
+      zones.forEach((zone) => {
+        zone.classList.remove("correct", "incorrect");
+        const userWord = zone.textContent.trim().toLowerCase();
+        const answer = zone.dataset.answer.toLowerCase();
+        if (userWord === answer) {
+          zone.classList.add("correct");
+          correctCount++;
+        } else {
+          zone.classList.add("incorrect");
+        }
+      });
+      const banner = document.getElementById("score1");
+      banner.style.display = "block";
+      banner.textContent = `Part 1 Score: ${correctCount} / ${zones.length}`;
+    }
+
+    function resetPart1() {
+      document.querySelectorAll(".drop-zone").forEach(clearZone);
+      document.getElementById("score1").style.display = "none";
+      selectedWordEl = null;
+      document.querySelectorAll(".draggable-word").forEach(el => el.classList.remove("selected"));
+    }
+
+    // --- PART 2 DATA & LOGIC ---
+    const errorQuestions = [
+      {
+        before: "Eles ",
+        wrong: "estão",
+        after: " muito simpáticos por natureza; todo mundo gosta deles.",
+        accepted: ["são"],
+        explanation: "'por natureza' indicates a permanent trait (ser)."
+      },
+      {
+        before: "Você ",
+        wrong: "é",
+        after: " cansado hoje! Dormiu mal ontem à noite?",
+        accepted: ["tá", "está"],
+        explanation: "Feeling tired today is a temporary state (estar)."
+      },
+      {
+        before: "Esse celular ",
+        wrong: "é",
+        after: " novo na caixa, comprei ontem na loja.",
+        accepted: ["tá", "está"],
+        explanation: "'novo' here means looking brand new / condition right now (estar)."
+      },
+      {
+        before: "A gente ",
+        wrong: "é",
+        after: " triste porque o nosso time perdeu o jogo de ontem.",
+        accepted: ["tá", "está"],
+        explanation: "Sadness about yesterday's game is a temporary state (estar)."
+      },
+      {
+        before: "Vocês ",
+        wrong: "estão",
+        after: " calmos e pacientes de um modo geral, nunca perdem a cabeça.",
+        accepted: ["são"],
+        explanation: "'de um modo geral' describes a general personality trait (ser)."
+      }
+    ];
+
+    const errorListEl = document.getElementById("errorList");
+    errorQuestions.forEach((q, i) => {
+      const div = document.createElement("div");
+      div.className = "error-item";
+      div.innerHTML = `
+        <p class="error-sentence">${i + 1}. ${q.before}<span class="wrong-word">${q.wrong}</span>${q.after}</p>
+        <div class="input-row">
+          <input type="text" id="errInput${i}" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback${i}"></span>
+        </div>
+      `;
+      errorListEl.appendChild(div);
+    });
+
+    function checkPart2() {
+      let correctCount = 0;
+      errorQuestions.forEach((q, i) => {
+        const input = document.getElementById(`errInput${i}`);
+        const fb = document.getElementById(`errFeedback${i}`);
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove("correct", "incorrect");
+        fb.classList.remove("correct", "incorrect");
+
+        if (q.accepted.includes(val)) {
+          input.classList.add("correct");
+          fb.classList.add("correct");
+          fb.textContent = `Correct! ${q.explanation}`;
+          correctCount++;
+        } else {
+          input.classList.add("incorrect");
+          fb.classList.add("incorrect");
+          fb.textContent = `Incorrect. Expected: "${q.accepted.join(" / ")}". ${q.explanation}`;
+        }
+      });
+      const banner = document.getElementById("score2");
+      banner.style.display = "block";
+      banner.textContent = `Part 2 Score: ${correctCount} / ${errorQuestions.length}`;
+    }
+
+    function resetPart2() {
+      errorQuestions.forEach((_, i) => {
+        const input = document.getElementById(`errInput${i}`);
+        const fb = document.getElementById(`errFeedback${i}`);
+        input.value = "";
+        input.classList.remove("correct", "incorrect");
+        fb.textContent = "";
+        fb.classList.remove("correct", "incorrect");
+      });
+      document.getElementById("score2").style.display = "none";
+    }
+
+    // --- PART 3 DATA & LOGIC (20 QUESTIONS) ---
+    const quizQuestions = [
+      {
+        prompt: "\"I'm happy today: I passed the test!\"",
+        context: "Context: telling a friend good news right now.",
+        options: [
+          "Eu sou feliz hoje: passei na prova!",
+          "Eu tô feliz hoje: passei na prova!",
+          "Ela é feliz hoje: passei na prova!"
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"She is happy with very little.\"",
+        context: "Context: describing someone's life philosophy / general trait.",
+        options: [
+          "Ela é feliz com pouco.",
+          "Ela tá feliz com pouco.",
+          "Elas são felizes com pouco."
+        ],
+        answer: 0
+      },
+      {
+        prompt: "\"He's a newcomer at the company.\"",
+        context: "Context: introducing a coworker.",
+        options: [
+          "Ele tá novo na empresa.",
+          "Eles são novos na empresa.",
+          "Ele é novo na empresa."
+        ],
+        answer: 2
+      },
+      {
+        prompt: "\"The traffic is annoying today.\"",
+        context: "Context: stuck in traffic on the way to work.",
+        options: [
+          "Hoje o trânsito tá chato.",
+          "Hoje o trânsito é chato.",
+          "Hoje o trânsito tô chato."
+        ],
+        answer: 0
+      },
+      {
+        prompt: "\"They [feminine] are sick right now: they caught a virus.\"",
+        context: "Context: talking about classmates who are out sick.",
+        options: [
+          "Elas são ruins: pegaram virose.",
+          "Elas tão ruins: pegaram virose.",
+          "A gente tá ruim: pegou virose."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"You [plural] are confident in what you do; you never hesitate.\"",
+        context: "Context: a coach praising the team's habit.",
+        options: [
+          "Vocês estão seguros no que fazem; nunca hesitam.",
+          "Vocês são seguros no que fazem; nunca hesitam.",
+          "Vocês tão seguros no que fazem; nunca hesitam."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"We are sad about the game.\"",
+        context: "Context: friends after their team lost.",
+        options: [
+          "A gente é triste pelo jogo.",
+          "A gente tá triste pelo jogo.",
+          "Eles são tristes pelo jogo."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"They [masculine] are sad by nature.\"",
+        context: "Context: describing a family's melancholic temperament.",
+        options: [
+          "Eles estão tristes por natureza.",
+          "Eles são tristes por natureza.",
+          "Vocês estão tristes por natureza."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"You [plural] are nervous about the exam.\"",
+        context: "Context: a teacher noticing the class right before an exam.",
+        options: [
+          "Vocês são nervosos com a prova.",
+          "Vocês estão nervosos com a prova.",
+          "Eles são nervosos com a prova."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"You [singular] are very lively / energetic.\"",
+        context: "Context: complimenting a friend's personality.",
+        options: [
+          "Você tá muito animado.",
+          "Você é muito animado.",
+          "Eu sou muito animado."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"I am tall: 1.90m.\"",
+        context: "Context: describing a fixed physical trait.",
+        options: [
+          "Eu tô alto: um metro e noventa.",
+          "Eu sou alto: um metro e noventa.",
+          "Ele é alto: um metro e noventa."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"Wow, he's gotten tall! He grew a lot.\"",
+        context: "Context: seeing a nephew after a year (momentary impression).",
+        options: [
+          "Nossa, ele é alto! Cresceu muito.",
+          "Nossa, ele tá alto! Cresceu muito.",
+          "Nossa, você tá alto! Cresceu muito."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"She looks pretty today.\"",
+        context: "Context: complimenting a friend's look today.",
+        options: [
+          "Ela é bonita hoje.",
+          "Ela tá bonita hoje.",
+          "Elas são bonitas hoje."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"They [masculine] are thin after the trip.\"",
+        context: "Context: noticing friends who just came back from a hike.",
+        options: [
+          "Eles são magros depois da viagem.",
+          "Eles estão magros depois da viagem.",
+          "Vocês são magros depois da viagem."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"We are sunburned / flushed from the sun.\"",
+        context: "Context: friends after a day at the beach.",
+        options: [
+          "A gente é corado de sol.",
+          "A gente tá corado de sol.",
+          "Eles são corados de sol."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"You [singular] are blushing / red with embarrassment!\"",
+        context: "Context: teasing a friend in the moment.",
+        options: [
+          "Você é vermelho de vergonha!",
+          "Você tá vermelho de vergonha!",
+          "Eu tô vermelho de vergonha!"
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"I am picky about punctuality.\"",
+        context: "Context: admitting a personal quirk.",
+        options: [
+          "Eu tô chato com pontualidade.",
+          "Eu sou chato com pontualidade.",
+          "Você é chato com pontualidade."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"You [singular] are very nice to the kids.\"",
+        context: "Context: praising a babysitter's general attitude.",
+        options: [
+          "Você tá muito legal com as crianças.",
+          "Você é muito legal com as crianças.",
+          "Ela tá muito legal com as crianças."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"She is sure it will work out.\"",
+        context: "Context: a friend feeling confident right before an important result.",
+        options: [
+          "Ela é segura de que vai dar certo.",
+          "Ela tá segura de que vai dar certo.",
+          "Elas são seguras de que vai dar certo."
+        ],
+        answer: 1
+      },
+      {
+        prompt: "\"The coffee is bad today.\"",
+        context: "Context: complaining at the office kitchen.",
+        options: [
+          "O café é ruim hoje.",
+          "O café tá ruim hoje.",
+          "O café são ruim hoje."
+        ],
+        answer: 1
+      }
+    ];
+
+    const quizListEl = document.
