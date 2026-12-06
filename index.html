@@ -95,6 +95,7 @@
       cursor: grab;
       font-weight: 600;
       user-select: none;
+      -webkit-user-select: none;
       transition: transform 0.1s, opacity 0.15s;
     }
 
@@ -104,6 +105,7 @@
 
     .draggable-word.selected {
       outline: 3px solid #f59e0b;
+      transform: scale(1.05);
     }
 
     .draggable-word.used {
@@ -113,7 +115,7 @@
 
     .story-text {
       font-size: 1.08rem;
-      line-height: 2;
+      line-height: 2.2;
     }
 
     .drop-zone {
@@ -328,16 +330,16 @@
     <section class="section-card" id="part1">
       <h2>Part 1: Drag-and-Drop Text Completion</h2>
       <p class="instructions">
-        Drag the conjugated verbs from the word bank into the correct blanks (or click a verb, then click a blank). Click a filled blank to clear it.
+        Drag the conjugated verbs from the word bank into the correct blanks — or <strong>click a verb, then click a blank</strong> (works great on mobile!). Click a filled blank to clear it.
       </p>
 
       <div class="word-bank" id="wordBank">
-        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
-        <span class="draggable-word" draggable="true" data-word="tão">tão</span>
-        <span class="draggable-word" draggable="true" data-word="tô">tô</span>
-        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
-        <span class="draggable-word" draggable="true" data-word="tá">tá</span>
-        <span class="draggable-word" draggable="true" data-word="tão">tão</span>
+        <span class="draggable-word" draggable="true" data-id="w0" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-id="w1" data-word="tão">tão</span>
+        <span class="draggable-word" draggable="true" data-id="w2" data-word="tô">tô</span>
+        <span class="draggable-word" draggable="true" data-id="w3" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-id="w4" data-word="tá">tá</span>
+        <span class="draggable-word" draggable="true" data-id="w5" data-word="tão">tão</span>
       </div>
 
       <div class="story-text">
@@ -357,40 +359,316 @@
       </div>
 
       <div class="btn-group">
-        <button onclick="checkPart1()">Check Part 1</button>
-        <button class="secondary" onclick="resetPart1()">Reset Part 1</button>
+        <button type="button" onclick="checkPart1()">Check Part 1</button>
+        <button type="button" class="secondary" onclick="resetPart1()">Reset Part 1</button>
       </div>
       <div class="score-banner" id="score1"></div>
     </section>
 
-    <!-- PART 2 -->
+    <!-- PART 2 (10 SENTENCES) -->
     <section class="section-card" id="part2">
-      <h2>Part 2: Spot and Fix the Error (<em>Ser</em> vs. <em>Estar</em>)</h2>
+      <h2>Part 2: Spot and Fix the Error (10 Sentences)</h2>
       <p class="instructions">
         Each sentence has an incorrect verb (underlined). Type the correct conjugated form of <em>ser</em> or <em>estar</em> in the box and click "Check Part 2" for instant feedback.
       </p>
 
-      <div id="errorList"></div>
+      <div class="error-item">
+        <p class="error-sentence">1. Eles <span class="wrong-word">estão</span> muito simpáticos por natureza; todo mundo gosta deles.</p>
+        <div class="input-row">
+          <input type="text" id="errInput0" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback0"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">2. Você <span class="wrong-word">é</span> cansado hoje! Dormiu mal ontem à noite?</p>
+        <div class="input-row">
+          <input type="text" id="errInput1" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback1"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">3. Esse celular <span class="wrong-word">é</span> novo na caixa, comprei ontem na loja.</p>
+        <div class="input-row">
+          <input type="text" id="errInput2" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback2"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">4. A gente <span class="wrong-word">é</span> triste porque o nosso time perdeu o jogo de ontem.</p>
+        <div class="input-row">
+          <input type="text" id="errInput3" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback3"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">5. Vocês <span class="wrong-word">estão</span> calmos e pacientes de um modo geral, nunca perdem a cabeça.</p>
+        <div class="input-row">
+          <input type="text" id="errInput4" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback4"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">6. Ela <span class="wrong-word">é</span> segura de que vai passar na entrevista de hoje.</p>
+        <div class="input-row">
+          <input type="text" id="errInput5" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback5"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">7. Eu <span class="wrong-word">tô</span> alto: tenho um metro e noventa de altura.</p>
+        <div class="input-row">
+          <input type="text" id="errInput6" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback6"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">8. O café <span class="wrong-word">é</span> ruim hoje, acho que queimaram o pó na cozinha.</p>
+        <div class="input-row">
+          <input type="text" id="errInput7" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback7"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">9. Elas <span class="wrong-word">são</span> ruins hoje porque pegaram uma virose ontem.</p>
+        <div class="input-row">
+          <input type="text" id="errInput8" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback8"></span>
+        </div>
+      </div>
+
+      <div class="error-item">
+        <p class="error-sentence">10. Ele <span class="wrong-word">tá</span> muito chato com pontualidade; sempre reclama se alguém atrasa um minuto.</p>
+        <div class="input-row">
+          <input type="text" id="errInput9" placeholder="Type correction..." autocomplete="off" />
+          <span class="feedback" id="errFeedback9"></span>
+        </div>
+      </div>
 
       <div class="btn-group">
-        <button onclick="checkPart2()">Check Part 2</button>
-        <button class="secondary" onclick="resetPart2()">Reset Part 2</button>
+        <button type="button" onclick="checkPart2()">Check Part 2</button>
+        <button type="button" class="secondary" onclick="resetPart2()">Reset Part 2</button>
       </div>
       <div class="score-banner" id="score2"></div>
     </section>
 
-    <!-- PART 3 -->
+    <!-- PART 3 (20 QUESTIONS) -->
     <section class="section-card" id="part3">
       <h2>Part 3: English-to-Portuguese Quiz (20 Questions)</h2>
       <p class="instructions">
         Read each English sentence and its context, then select the best Portuguese option.
       </p>
 
-      <div id="quizList"></div>
+      <div class="quiz-item">
+        <p class="quiz-prompt">1. "I'm happy today: I passed the test!"</p>
+        <p class="quiz-context">Context: telling a friend good news right now.</p>
+        <div class="options">
+          <label class="option-label" id="q0_opt0"><input type="radio" name="q0" value="0" /><span>Eu sou feliz hoje: passei na prova!</span></label>
+          <label class="option-label" id="q0_opt1"><input type="radio" name="q0" value="1" /><span>Eu tô feliz hoje: passei na prova!</span></label>
+          <label class="option-label" id="q0_opt2"><input type="radio" name="q0" value="2" /><span>Ela é feliz hoje: passei na prova!</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">2. "She is happy with very little."</p>
+        <p class="quiz-context">Context: describing someone's life philosophy / general trait.</p>
+        <div class="options">
+          <label class="option-label" id="q1_opt0"><input type="radio" name="q1" value="0" /><span>Ela é feliz com pouco.</span></label>
+          <label class="option-label" id="q1_opt1"><input type="radio" name="q1" value="1" /><span>Ela tá feliz com pouco.</span></label>
+          <label class="option-label" id="q1_opt2"><input type="radio" name="q1" value="2" /><span>Elas são felizes com pouco.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">3. "He's a newcomer at the company."</p>
+        <p class="quiz-context">Context: introducing a coworker.</p>
+        <div class="options">
+          <label class="option-label" id="q2_opt0"><input type="radio" name="q2" value="0" /><span>Ele tá novo na empresa.</span></label>
+          <label class="option-label" id="q2_opt1"><input type="radio" name="q2" value="1" /><span>Eles são novos na empresa.</span></label>
+          <label class="option-label" id="q2_opt2"><input type="radio" name="q2" value="2" /><span>Ele é novo na empresa.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">4. "The traffic is annoying today."</p>
+        <p class="quiz-context">Context: stuck in traffic on the way to work.</p>
+        <div class="options">
+          <label class="option-label" id="q3_opt0"><input type="radio" name="q3" value="0" /><span>Hoje o trânsito tá chato.</span></label>
+          <label class="option-label" id="q3_opt1"><input type="radio" name="q3" value="1" /><span>Hoje o trânsito é chato.</span></label>
+          <label class="option-label" id="q3_opt2"><input type="radio" name="q3" value="2" /><span>Hoje o trânsito tô chato.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">5. "They [feminine] are sick right now: they caught a virus."</p>
+        <p class="quiz-context">Context: talking about classmates who are out sick.</p>
+        <div class="options">
+          <label class="option-label" id="q4_opt0"><input type="radio" name="q4" value="0" /><span>Elas são ruins: pegaram virose.</span></label>
+          <label class="option-label" id="q4_opt1"><input type="radio" name="q4" value="1" /><span>Elas tão ruins: pegaram virose.</span></label>
+          <label class="option-label" id="q4_opt2"><input type="radio" name="q4" value="2" /><span>A gente tá ruim: pegou virose.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">6. "You [plural] are confident in what you do; you never hesitate."</p>
+        <p class="quiz-context">Context: a coach praising the team's habit.</p>
+        <div class="options">
+          <label class="option-label" id="q5_opt0"><input type="radio" name="q5" value="0" /><span>Vocês estão seguros no que fazem; nunca hesitam.</span></label>
+          <label class="option-label" id="q5_opt1"><input type="radio" name="q5" value="1" /><span>Vocês são seguros no que fazem; nunca hesitam.</span></label>
+          <label class="option-label" id="q5_opt2"><input type="radio" name="q5" value="2" /><span>Vocês tão seguros no que fazem; nunca hesitam.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">7. "We are sad about the game."</p>
+        <p class="quiz-context">Context: friends after their team lost.</p>
+        <div class="options">
+          <label class="option-label" id="q6_opt0"><input type="radio" name="q6" value="0" /><span>A gente é triste pelo jogo.</span></label>
+          <label class="option-label" id="q6_opt1"><input type="radio" name="q6" value="1" /><span>A gente tá triste pelo jogo.</span></label>
+          <label class="option-label" id="q6_opt2"><input type="radio" name="q6" value="2" /><span>Eles são tristes pelo jogo.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">8. "They [masculine] are sad by nature."</p>
+        <p class="quiz-context">Context: describing a family's melancholic temperament.</p>
+        <div class="options">
+          <label class="option-label" id="q7_opt0"><input type="radio" name="q7" value="0" /><span>Eles estão tristes por natureza.</span></label>
+          <label class="option-label" id="q7_opt1"><input type="radio" name="q7" value="1" /><span>Eles são tristes por natureza.</span></label>
+          <label class="option-label" id="q7_opt2"><input type="radio" name="q7" value="2" /><span>Vocês estão tristes por natureza.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">9. "You [plural] are nervous about the exam."</p>
+        <p class="quiz-context">Context: a teacher noticing the class right before an exam.</p>
+        <div class="options">
+          <label class="option-label" id="q8_opt0"><input type="radio" name="q8" value="0" /><span>Vocês são nervosos com a prova.</span></label>
+          <label class="option-label" id="q8_opt1"><input type="radio" name="q8" value="1" /><span>Vocês estão nervosos com a prova.</span></label>
+          <label class="option-label" id="q8_opt2"><input type="radio" name="q8" value="2" /><span>Eles são nervosos com a prova.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">10. "You [singular] are very lively / energetic."</p>
+        <p class="quiz-context">Context: complimenting a friend's personality.</p>
+        <div class="options">
+          <label class="option-label" id="q9_opt0"><input type="radio" name="q9" value="0" /><span>Você tá muito animado.</span></label>
+          <label class="option-label" id="q9_opt1"><input type="radio" name="q9" value="1" /><span>Você é muito animado.</span></label>
+          <label class="option-label" id="q9_opt2"><input type="radio" name="q9" value="2" /><span>Eu sou muito animado.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">11. "I am tall: 1.90m."</p>
+        <p class="quiz-context">Context: describing a fixed physical trait.</p>
+        <div class="options">
+          <label class="option-label" id="q10_opt0"><input type="radio" name="q10" value="0" /><span>Eu tô alto: um metro e noventa.</span></label>
+          <label class="option-label" id="q10_opt1"><input type="radio" name="q10" value="1" /><span>Eu sou alto: um metro e noventa.</span></label>
+          <label class="option-label" id="q10_opt2"><input type="radio" name="q10" value="2" /><span>Ele é alto: um metro e noventa.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">12. "Wow, he's gotten tall! He grew a lot."</p>
+        <p class="quiz-context">Context: seeing a nephew after a year (momentary impression).</p>
+        <div class="options">
+          <label class="option-label" id="q11_opt0"><input type="radio" name="q11" value="0" /><span>Nossa, ele é alto! Cresceu muito.</span></label>
+          <label class="option-label" id="q11_opt1"><input type="radio" name="q11" value="1" /><span>Nossa, ele tá alto! Cresceu muito.</span></label>
+          <label class="option-label" id="q11_opt2"><input type="radio" name="q11" value="2" /><span>Nossa, você tá alto! Cresceu muito.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">13. "She looks pretty today."</p>
+        <p class="quiz-context">Context: complimenting a friend's look today.</p>
+        <div class="options">
+          <label class="option-label" id="q12_opt0"><input type="radio" name="q12" value="0" /><span>Ela é bonita hoje.</span></label>
+          <label class="option-label" id="q12_opt1"><input type="radio" name="q12" value="1" /><span>Ela tá bonita hoje.</span></label>
+          <label class="option-label" id="q12_opt2"><input type="radio" name="q12" value="2" /><span>Elas são bonitas hoje.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">14. "They [masculine] are thin after the trip."</p>
+        <p class="quiz-context">Context: noticing friends who just came back from a hike.</p>
+        <div class="options">
+          <label class="option-label" id="q13_opt0"><input type="radio" name="q13" value="0" /><span>Eles são magros depois da viagem.</span></label>
+          <label class="option-label" id="q13_opt1"><input type="radio" name="q13" value="1" /><span>Eles estão magros depois da viagem.</span></label>
+          <label class="option-label" id="q13_opt2"><input type="radio" name="q13" value="2" /><span>Vocês são magros depois da viagem.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">15. "We are sunburned / flushed from the sun."</p>
+        <p class="quiz-context">Context: friends after a day at the beach.</p>
+        <div class="options">
+          <label class="option-label" id="q14_opt0"><input type="radio" name="q14" value="0" /><span>A gente é corado de sol.</span></label>
+          <label class="option-label" id="q14_opt1"><input type="radio" name="q14" value="1" /><span>A gente tá corado de sol.</span></label>
+          <label class="option-label" id="q14_opt2"><input type="radio" name="q14" value="2" /><span>Eles são corados de sol.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">16. "You [singular] are blushing / red with embarrassment!"</p>
+        <p class="quiz-context">Context: teasing a friend in the moment.</p>
+        <div class="options">
+          <label class="option-label" id="q15_opt0"><input type="radio" name="q15" value="0" /><span>Você é vermelho de vergonha!</span></label>
+          <label class="option-label" id="q15_opt1"><input type="radio" name="q15" value="1" /><span>Você tá vermelho de vergonha!</span></label>
+          <label class="option-label" id="q15_opt2"><input type="radio" name="q15" value="2" /><span>Eu tô vermelho de vergonha!</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">17. "I am picky about punctuality."</p>
+        <p class="quiz-context">Context: admitting a personal quirk.</p>
+        <div class="options">
+          <label class="option-label" id="q16_opt0"><input type="radio" name="q16" value="0" /><span>Eu tô chato com pontualidade.</span></label>
+          <label class="option-label" id="q16_opt1"><input type="radio" name="q16" value="1" /><span>Eu sou chato com pontualidade.</span></label>
+          <label class="option-label" id="q16_opt2"><input type="radio" name="q16" value="2" /><span>Você é chato com pontualidade.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">18. "You [singular] are very nice to the kids."</p>
+        <p class="quiz-context">Context: praising a babysitter's general attitude.</p>
+        <div class="options">
+          <label class="option-label" id="q17_opt0"><input type="radio" name="q17" value="0" /><span>Você tá muito legal com as crianças.</span></label>
+          <label class="option-label" id="q17_opt1"><input type="radio" name="q17" value="1" /><span>Você é muito legal com as crianças.</span></label>
+          <label class="option-label" id="q17_opt2"><input type="radio" name="q17" value="2" /><span>Ela tá muito legal com as crianças.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">19. "She is sure it will work out."</p>
+        <p class="quiz-context">Context: a friend feeling confident right before an important result.</p>
+        <div class="options">
+          <label class="option-label" id="q18_opt0"><input type="radio" name="q18" value="0" /><span>Ela é segura de que vai dar certo.</span></label>
+          <label class="option-label" id="q18_opt1"><input type="radio" name="q18" value="1" /><span>Ela tá segura de que vai dar certo.</span></label>
+          <label class="option-label" id="q18_opt2"><input type="radio" name="q18" value="2" /><span>Elas são seguras de que vai dar certo.</span></label>
+        </div>
+      </div>
+
+      <div class="quiz-item">
+        <p class="quiz-prompt">20. "The coffee is bad today."</p>
+        <p class="quiz-context">Context: complaining at the office kitchen.</p>
+        <div class="options">
+          <label class="option-label" id="q19_opt0"><input type="radio" name="q19" value="0" /><span>O café é ruim hoje.</span></label>
+          <label class="option-label" id="q19_opt1"><input type="radio" name="q19" value="1" /><span>O café tá ruim hoje.</span></label>
+          <label class="option-label" id="q19_opt2"><input type="radio" name="q19" value="2" /><span>O café são ruim hoje.</span></label>
+        </div>
+      </div>
 
       <div class="btn-group">
-        <button onclick="checkPart3()">Check Part 3</button>
-        <button class="secondary" onclick="resetPart3()">Reset Part 3</button>
+        <button type="button" onclick="checkPart3()">Check Part 3</button>
+        <button type="button" class="secondary" onclick="resetPart3()">Reset Part 3</button>
       </div>
       <div class="score-banner" id="score3"></div>
     </section>
@@ -400,16 +678,14 @@
     // --- PART 1 LOGIC ---
     let selectedWordEl = null;
 
-    document.querySelectorAll(".draggable-word").forEach((wordEl, idx) => {
-      wordEl.dataset.id = "w" + idx;
-
+    document.querySelectorAll(".draggable-word").forEach((wordEl) => {
       wordEl.addEventListener("dragstart", (e) => {
         e.dataTransfer.setData("text/plain", wordEl.dataset.id);
       });
 
       wordEl.addEventListener("click", () => {
         if (wordEl.classList.contains("used")) return;
-        document.querySelectorAll(".draggable-word").forEach(el => el.classList.remove("selected"));
+        document.querySelectorAll(".draggable-word").forEach((el) => el.classList.remove("selected"));
         if (selectedWordEl === wordEl) {
           selectedWordEl = null;
         } else {
@@ -495,65 +771,26 @@
       document.querySelectorAll(".drop-zone").forEach(clearZone);
       document.getElementById("score1").style.display = "none";
       selectedWordEl = null;
-      document.querySelectorAll(".draggable-word").forEach(el => el.classList.remove("selected"));
+      document.querySelectorAll(".draggable-word").forEach((el) => el.classList.remove("selected"));
     }
 
-    // --- PART 2 DATA & LOGIC ---
-    const errorQuestions = [
-      {
-        before: "Eles ",
-        wrong: "estão",
-        after: " muito simpáticos por natureza; todo mundo gosta deles.",
-        accepted: ["são"],
-        explanation: "'por natureza' indicates a permanent trait (ser)."
-      },
-      {
-        before: "Você ",
-        wrong: "é",
-        after: " cansado hoje! Dormiu mal ontem à noite?",
-        accepted: ["tá", "está"],
-        explanation: "Feeling tired today is a temporary state (estar)."
-      },
-      {
-        before: "Esse celular ",
-        wrong: "é",
-        after: " novo na caixa, comprei ontem na loja.",
-        accepted: ["tá", "está"],
-        explanation: "'novo' here means looking brand new / condition right now (estar)."
-      },
-      {
-        before: "A gente ",
-        wrong: "é",
-        after: " triste porque o nosso time perdeu o jogo de ontem.",
-        accepted: ["tá", "está"],
-        explanation: "Sadness about yesterday's game is a temporary state (estar)."
-      },
-      {
-        before: "Vocês ",
-        wrong: "estão",
-        after: " calmos e pacientes de um modo geral, nunca perdem a cabeça.",
-        accepted: ["são"],
-        explanation: "'de um modo geral' describes a general personality trait (ser)."
-      }
+    // --- PART 2 LOGIC (10 SENTENCES) ---
+    const errorAnswers = [
+      { accepted: ["são"], explanation: "'por natureza' indicates a permanent trait (ser)." },
+      { accepted: ["tá", "está"], explanation: "Feeling tired today is a temporary state (estar)." },
+      { accepted: ["tá", "está"], explanation: "'novo' here means looking brand new / condition right now (estar)." },
+      { accepted: ["tá", "está"], explanation: "Sadness about yesterday's game is a temporary state (estar)." },
+      { accepted: ["são"], explanation: "'de um modo geral' describes a general personality trait (ser)." },
+      { accepted: ["tá", "está"], explanation: "Feeling sure about today's interview is a momentary state (estar)." },
+      { accepted: ["sou"], explanation: "Height as a fixed physical trait uses ser." },
+      { accepted: ["tá", "está"], explanation: "The coffee's quality today is a temporary condition (estar)." },
+      { accepted: ["tão", "estão"], explanation: "Being sick right now from a virus is a temporary state (estar)." },
+      { accepted: ["é"], explanation: "Being picky about punctuality is a general personality trait (ser)." }
     ];
-
-    const errorListEl = document.getElementById("errorList");
-    errorQuestions.forEach((q, i) => {
-      const div = document.createElement("div");
-      div.className = "error-item";
-      div.innerHTML = `
-        <p class="error-sentence">${i + 1}. ${q.before}<span class="wrong-word">${q.wrong}</span>${q.after}</p>
-        <div class="input-row">
-          <input type="text" id="errInput${i}" placeholder="Type correction..." autocomplete="off" />
-          <span class="feedback" id="errFeedback${i}"></span>
-        </div>
-      `;
-      errorListEl.appendChild(div);
-    });
 
     function checkPart2() {
       let correctCount = 0;
-      errorQuestions.forEach((q, i) => {
+      errorAnswers.forEach((q, i) => {
         const input = document.getElementById(`errInput${i}`);
         const fb = document.getElementById(`errFeedback${i}`);
         const val = input.value.trim().toLowerCase();
@@ -573,11 +810,11 @@
       });
       const banner = document.getElementById("score2");
       banner.style.display = "block";
-      banner.textContent = `Part 2 Score: ${correctCount} / ${errorQuestions.length}`;
+      banner.textContent = `Part 2 Score: ${correctCount} / ${errorAnswers.length}`;
     }
 
     function resetPart2() {
-      errorQuestions.forEach((_, i) => {
+      errorAnswers.forEach((_, i) => {
         const input = document.getElementById(`errInput${i}`);
         const fb = document.getElementById(`errFeedback${i}`);
         input.value = "";
@@ -588,208 +825,45 @@
       document.getElementById("score2").style.display = "none";
     }
 
-    // --- PART 3 DATA & LOGIC (20 QUESTIONS) ---
-    const quizQuestions = [
-      {
-        prompt: "\"I'm happy today: I passed the test!\"",
-        context: "Context: telling a friend good news right now.",
-        options: [
-          "Eu sou feliz hoje: passei na prova!",
-          "Eu tô feliz hoje: passei na prova!",
-          "Ela é feliz hoje: passei na prova!"
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"She is happy with very little.\"",
-        context: "Context: describing someone's life philosophy / general trait.",
-        options: [
-          "Ela é feliz com pouco.",
-          "Ela tá feliz com pouco.",
-          "Elas são felizes com pouco."
-        ],
-        answer: 0
-      },
-      {
-        prompt: "\"He's a newcomer at the company.\"",
-        context: "Context: introducing a coworker.",
-        options: [
-          "Ele tá novo na empresa.",
-          "Eles são novos na empresa.",
-          "Ele é novo na empresa."
-        ],
-        answer: 2
-      },
-      {
-        prompt: "\"The traffic is annoying today.\"",
-        context: "Context: stuck in traffic on the way to work.",
-        options: [
-          "Hoje o trânsito tá chato.",
-          "Hoje o trânsito é chato.",
-          "Hoje o trânsito tô chato."
-        ],
-        answer: 0
-      },
-      {
-        prompt: "\"They [feminine] are sick right now: they caught a virus.\"",
-        context: "Context: talking about classmates who are out sick.",
-        options: [
-          "Elas são ruins: pegaram virose.",
-          "Elas tão ruins: pegaram virose.",
-          "A gente tá ruim: pegou virose."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"You [plural] are confident in what you do; you never hesitate.\"",
-        context: "Context: a coach praising the team's habit.",
-        options: [
-          "Vocês estão seguros no que fazem; nunca hesitam.",
-          "Vocês são seguros no que fazem; nunca hesitam.",
-          "Vocês tão seguros no que fazem; nunca hesitam."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"We are sad about the game.\"",
-        context: "Context: friends after their team lost.",
-        options: [
-          "A gente é triste pelo jogo.",
-          "A gente tá triste pelo jogo.",
-          "Eles são tristes pelo jogo."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"They [masculine] are sad by nature.\"",
-        context: "Context: describing a family's melancholic temperament.",
-        options: [
-          "Eles estão tristes por natureza.",
-          "Eles são tristes por natureza.",
-          "Vocês estão tristes por natureza."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"You [plural] are nervous about the exam.\"",
-        context: "Context: a teacher noticing the class right before an exam.",
-        options: [
-          "Vocês são nervosos com a prova.",
-          "Vocês estão nervosos com a prova.",
-          "Eles são nervosos com a prova."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"You [singular] are very lively / energetic.\"",
-        context: "Context: complimenting a friend's personality.",
-        options: [
-          "Você tá muito animado.",
-          "Você é muito animado.",
-          "Eu sou muito animado."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"I am tall: 1.90m.\"",
-        context: "Context: describing a fixed physical trait.",
-        options: [
-          "Eu tô alto: um metro e noventa.",
-          "Eu sou alto: um metro e noventa.",
-          "Ele é alto: um metro e noventa."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"Wow, he's gotten tall! He grew a lot.\"",
-        context: "Context: seeing a nephew after a year (momentary impression).",
-        options: [
-          "Nossa, ele é alto! Cresceu muito.",
-          "Nossa, ele tá alto! Cresceu muito.",
-          "Nossa, você tá alto! Cresceu muito."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"She looks pretty today.\"",
-        context: "Context: complimenting a friend's look today.",
-        options: [
-          "Ela é bonita hoje.",
-          "Ela tá bonita hoje.",
-          "Elas são bonitas hoje."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"They [masculine] are thin after the trip.\"",
-        context: "Context: noticing friends who just came back from a hike.",
-        options: [
-          "Eles são magros depois da viagem.",
-          "Eles estão magros depois da viagem.",
-          "Vocês são magros depois da viagem."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"We are sunburned / flushed from the sun.\"",
-        context: "Context: friends after a day at the beach.",
-        options: [
-          "A gente é corado de sol.",
-          "A gente tá corado de sol.",
-          "Eles são corados de sol."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"You [singular] are blushing / red with embarrassment!\"",
-        context: "Context: teasing a friend in the moment.",
-        options: [
-          "Você é vermelho de vergonha!",
-          "Você tá vermelho de vergonha!",
-          "Eu tô vermelho de vergonha!"
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"I am picky about punctuality.\"",
-        context: "Context: admitting a personal quirk.",
-        options: [
-          "Eu tô chato com pontualidade.",
-          "Eu sou chato com pontualidade.",
-          "Você é chato com pontualidade."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"You [singular] are very nice to the kids.\"",
-        context: "Context: praising a babysitter's general attitude.",
-        options: [
-          "Você tá muito legal com as crianças.",
-          "Você é muito legal com as crianças.",
-          "Ela tá muito legal com as crianças."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"She is sure it will work out.\"",
-        context: "Context: a friend feeling confident right before an important result.",
-        options: [
-          "Ela é segura de que vai dar certo.",
-          "Ela tá segura de que vai dar certo.",
-          "Elas são seguras de que vai dar certo."
-        ],
-        answer: 1
-      },
-      {
-        prompt: "\"The coffee is bad today.\"",
-        context: "Context: complaining at the office kitchen.",
-        options: [
-          "O café é ruim hoje.",
-          "O café tá ruim hoje.",
-          "O café são ruim hoje."
-        ],
-        answer: 1
-      }
-    ];
+    // --- PART 3 LOGIC (20 QUESTIONS) ---
+    const quizAnswers = [1, 0, 2, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1];
 
-    const quizListEl = document.
+    function checkPart3() {
+      let correctCount = 0;
+      quizAnswers.forEach((ans, i) => {
+        for (let j = 0; j < 3; j++) {
+          document.getElementById(`q${i}_opt${j}`).classList.remove("correct", "incorrect");
+        }
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) {
+          const val = parseInt(selected.value, 10);
+          const label = document.getElementById(`q${i}_opt${val}`);
+          if (val === ans) {
+            label.classList.add("correct");
+            correctCount++;
+          } else {
+            label.classList.add("incorrect");
+            document.getElementById(`q${i}_opt${ans}`).classList.add("correct");
+          }
+        } else {
+          document.getElementById(`q${i}_opt${ans}`).classList.add("correct");
+        }
+      });
+      const banner = document.getElementById("score3");
+      banner.style.display = "block";
+      banner.textContent = `Part 3 Score: ${correctCount} / ${quizAnswers.length}`;
+    }
+
+    function resetPart3() {
+      quizAnswers.forEach((_, i) => {
+        const checked = document.querySelector(`input[name="q${i}"]:checked`);
+        if (checked) checked.checked = false;
+        for (let j = 0; j < 3; j++) {
+          document.getElementById(`q${i}_opt${j}`).classList.remove("correct", "incorrect");
+        }
+      });
+      document.getElementById("score3").style.display = "none";
+    }
+  </script>
+</body>
+</html>
